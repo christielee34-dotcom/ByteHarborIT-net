@@ -1,0 +1,727 @@
+{
+  "$schema": "https://polsia.app/schema/installed.v1.json",
+  "_doc": "Machine-owned trust anchor (per D21). Installed modules + versions + install-hashes + ejected files + slot assignments + day-1 validator floor. Users must NOT edit this file; the framework can no longer trust the state if they do. Hand-editable per-module overrides live in .polsia/overrides.json. Path -> tier mapping lives in .polsia/ownership.json (generated from installed manifests).",
+  "template": {
+    "id": "polsia-next-v2",
+    "name": "polsia/template-next",
+    "version": "0.3.0",
+    "framework": "next",
+    "framework_version": "16.2.6",
+    "installed_at": "PLACEHOLDER_TIMESTAMP",
+    "install_hash": "PLACEHOLDER_HASH"
+  },
+  "modules": [
+    {
+      "name": "email",
+      "version": "0.5.2",
+      "target": "next",
+      "install_hash": "sha256:0e688d0de595a41c5936ee97cfe85cae41be55575cf8404e54dcc31d887364c0",
+      "installed_at": "2026-10-24T19:31:41.349Z",
+      "source": "Polsia-Inc/modules/modules/email",
+      "ref_sha": "99edb50d891daeb50bd37a9269b60c5689e59c6f",
+      "ownership_appends": [
+        {
+          "path": "src/lib/email/send.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/email/submissions.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/email/templates.ts",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/lib/email/send.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/email/submissions.ts",
+          "tier": "framework_owned"
+        }
+      ],
+      "files": {
+        "src/lib/email/send.ts": {
+          "path": "src/lib/email/send.ts",
+          "tier": "framework_owned",
+          "integrity": "sha256:b7e5e7caf0287efeada19be45940f9adbdc09cd0406a84bc663145f29de743ed",
+          "pinned": false,
+          "alias": null
+        },
+        "src/lib/email/submissions.ts": {
+          "path": "src/lib/email/submissions.ts",
+          "tier": "framework_owned",
+          "integrity": "sha256:f562c532cb6227c648de9ec08cedbfe3ac2bf1fa6dce43193e7e30a4498cb0b7",
+          "pinned": false,
+          "alias": null
+        },
+        "src/lib/email/templates.ts": {
+          "path": "src/lib/email/templates.ts",
+          "tier": "user_owned",
+          "integrity": "sha256:b7bebdbe91e2ad406bd76a7d8c78af224dfd156939fa2af40f3a2898ccdcdb98",
+          "pinned": false,
+          "alias": null
+        }
+      }
+    },
+    {
+      "name": "better-auth",
+      "version": "0.15.0",
+      "target": "next",
+      "install_hash": "sha256:ec880ba9b98ad6fb8e9c583f5c6855878c17abad98c9ab392737b145e969c5d3",
+      "installed_at": "2026-11-25T13:11:41.698Z",
+      "source": "Polsia-Inc/modules/modules/better-auth",
+      "ref_sha": "df6e3e0d7cbcdc75431c28f470f0c6350afdc29f",
+      "ownership_appends": [
+        {
+          "path": "prisma/schema/auth.prisma",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "prisma/migrations/**",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/app/api/auth/**",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/auth.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/require-admin.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/require-auth.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/components/polsia/google-sign-in-button.tsx",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "tests/e2e/better-auth-session.spec.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/components/custom/email-verification.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/lib/auth-config.ts",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/lib/auth-texts.ts",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/app/api/example-secure/route.ts",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/components/custom/auth-nav.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/components/custom/sign-in-form.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/components/custom/sign-up-form.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/app/(auth)/login/page.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/app/(auth)/signup/page.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/app/(auth)/profile/page.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "prisma/schema/auth.prisma",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "prisma/migrations/20260603000000_init_better_auth/migration.sql",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "prisma/migrations/20260612000000_add_better_auth_admin/migration.sql",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/app/api/auth/[...all]/route.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/auth.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/require-admin.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/require-auth.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/auth-client.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/components/polsia/google-sign-in-button.tsx",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "tests/e2e/better-auth-session.spec.ts",
+          "tier": "framework_owned"
+        }
+      ],
+      "files": {
+        "src/components/custom/email-verification.tsx": {
+          "path": "src/components/custom/email-verification.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:c9ee388a2304b259978f3643e27da86280081875a8f03b47da836ce8c0eacafb",
+          "pinned": false,
+          "alias": null
+        },
+        "prisma/schema/auth.prisma": {
+          "path": "prisma/schema/auth.prisma",
+          "tier": "framework_owned",
+          "integrity": "sha256:f1564c5c46d0a20ceb2651cb4400c70530a3839f2046060508ac02732d31d727",
+          "pinned": false,
+          "alias": null
+        },
+        "prisma/migrations/20260603000000_init_better_auth/migration.sql": {
+          "path": "prisma/migrations/20260603000000_init_better_auth/migration.sql",
+          "tier": "framework_owned",
+          "integrity": "sha256:ceb14e140245ba1b04ed435729ae4d5897e7af28aced7886bfa1455ef2fc3abf",
+          "pinned": false,
+          "alias": null
+        },
+        "prisma/migrations/20260612000000_add_better_auth_admin/migration.sql": {
+          "path": "prisma/migrations/20260612000000_add_better_auth_admin/migration.sql",
+          "tier": "framework_owned",
+          "integrity": "sha256:685b138b22c6e4db1b3c496a13269ba50bb9b4e08ad5c8864b522a733828bdc6",
+          "pinned": false,
+          "alias": null
+        },
+        "src/app/api/auth/[...all]/route.ts": {
+          "path": "src/app/api/auth/[...all]/route.ts",
+          "tier": "framework_owned",
+          "integrity": "sha256:bc3876e6f14f522e3dd3a52e487baa76ef05517c56b8f92f4863beebf50deddd",
+          "pinned": false,
+          "alias": null
+        },
+        "src/app/api/example-secure/route.ts": {
+          "path": "src/app/api/example-secure/route.ts",
+          "tier": "user_owned",
+          "integrity": "sha256:1e2cece54b54e816e363463d21a1806003843409b92e23a6875b7982e72f70a0",
+          "pinned": false,
+          "alias": null
+        },
+        "src/lib/auth.ts": {
+          "path": "src/lib/auth.ts",
+          "tier": "framework_owned",
+          "integrity": "sha256:5e13cea52dacc265a5cfa1322cc628fa31283ad6ee37a364c87be5038b5d30a1",
+          "pinned": false,
+          "alias": null
+        },
+        "src/lib/auth-config.ts": {
+          "path": "src/lib/auth-config.ts",
+          "tier": "user_owned",
+          "integrity": "sha256:4e1d24380bf1d12afd51130cfd08089ab4196e27ed3d04210ac1efc67f4e1108",
+          "pinned": false,
+          "alias": null
+        },
+        "src/lib/require-admin.ts": {
+          "path": "src/lib/require-admin.ts",
+          "tier": "framework_owned",
+          "integrity": "sha256:8af325cf41fa00d4f8c0e76b70e82d99c55fd20c4057cf20f15019bc1c851f64",
+          "pinned": false,
+          "alias": null
+        },
+        "src/lib/require-auth.ts": {
+          "path": "src/lib/require-auth.ts",
+          "tier": "framework_owned",
+          "integrity": "sha256:bd688e34b02b5eaeac283640463216fdb07cedcc3856a2e508fef2f9cff52981",
+          "pinned": false,
+          "alias": null
+        },
+        "src/lib/auth-client.ts": {
+          "path": "src/lib/auth-client.ts",
+          "tier": "framework_owned",
+          "integrity": "sha256:bd593425f7761b4e5023744de09182e63e78a4c62bbb6fee2358fd62cb2cc145",
+          "pinned": false,
+          "alias": null
+        },
+        "src/components/custom/sign-in-form.tsx": {
+          "path": "src/components/custom/sign-in-form.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:c1be8f0213b8acf6c69c41a69e933507d4e683f82326081e4023ff24aeab66df",
+          "pinned": false,
+          "alias": null
+        },
+        "src/components/custom/sign-up-form.tsx": {
+          "path": "src/components/custom/sign-up-form.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:1fa529ccbb9fc4342fe93ecadf94a013d760230610c5cde470134b7482cbf0f3",
+          "pinned": false,
+          "alias": null
+        },
+        "src/components/custom/auth-nav.tsx": {
+          "path": "src/components/custom/auth-nav.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:bc71bb81113c0ef0061d1ff468bb0bb195aabf8107aafae88be01c6600e5d2cc",
+          "pinned": false,
+          "alias": null
+        },
+        "src/app/(auth)/login/page.tsx": {
+          "path": "src/app/(auth)/login/page.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:9fd3769d974f6f32bedc31600ddd3a07834ff496d92dccb6a71f809e704c5060",
+          "pinned": false,
+          "alias": null
+        },
+        "src/app/(auth)/signup/page.tsx": {
+          "path": "src/app/(auth)/signup/page.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:54a414565f3a5b0fdd51503cfd3600b9192705c937d8699e84aeba8aa79566e6",
+          "pinned": false,
+          "alias": null
+        },
+        "src/app/(auth)/profile/page.tsx": {
+          "path": "src/app/(auth)/profile/page.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:19bf4841f1ca938f115f3ee6da055af5a280f8a3adce69642bba9ed8ff53170d",
+          "pinned": false,
+          "alias": null
+        },
+        "src/lib/auth-texts.ts": {
+          "path": "src/lib/auth-texts.ts",
+          "tier": "user_owned",
+          "integrity": "sha256:077f71290f063053e20f339d01f3324ce75d0b7626838865e5934fb4998a1d60",
+          "pinned": false,
+          "alias": null
+        },
+        "src/components/polsia/google-sign-in-button.tsx": {
+          "path": "src/components/polsia/google-sign-in-button.tsx",
+          "tier": "framework_owned",
+          "integrity": "sha256:0eadda2227dec58f12925a7104fdf2f51b5c8d16b754092ed8beba2233c03cff",
+          "pinned": false,
+          "alias": null
+        },
+        "tests/e2e/better-auth-session.spec.ts": {
+          "path": "tests/e2e/better-auth-session.spec.ts",
+          "tier": "framework_owned",
+          "integrity": "sha256:a98e6a45f7b4073570b72cf7999c1d45921ccf3a8b5de7a14543c71054b3a19a",
+          "pinned": false,
+          "alias": null
+        }
+      }
+    },
+    {
+      "name": "dashboard-shell",
+      "version": "0.3.1",
+      "target": "next",
+      "install_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed_at": "2026-11-25T13:11:46.312Z",
+      "source": "Polsia-Inc/modules/modules/dashboard-shell",
+      "ref_sha": "df6e3e0d7cbcdc75431c28f470f0c6350afdc29f",
+      "ownership_appends": [
+        {
+          "path": "src/app/(dashboard)/dashboard/layout.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/app/(dashboard)/dashboard/page.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/app/(dashboard)/admin/layout.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/app/(dashboard)/admin/page.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/components/custom/dashboard/dashboard-shell.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/components/custom/dashboard/dashboard-nav.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/components/custom/dashboard/dashboard-card.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/components/custom/dashboard/admin-shell.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/components/custom/dashboard/admin-nav.tsx",
+          "tier": "user_owned"
+        }
+      ],
+      "files": {
+        "src/components/custom/dashboard/admin-shell.tsx": {
+          "path": "src/components/custom/dashboard/admin-shell.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:c3a5dabeeb05bb03fb478f52fe95852978c631a43643e33d1fb4bf84c8a7ad96",
+          "pinned": false,
+          "alias": null
+        },
+        "src/components/custom/dashboard/admin-nav.tsx": {
+          "path": "src/components/custom/dashboard/admin-nav.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:a3953f3450e4b3aac61c4bbbf1b10335a7388cedb826b59fe775cfd2216b75fd",
+          "pinned": false,
+          "alias": null
+        },
+        "src/app/(dashboard)/admin/layout.tsx": {
+          "path": "src/app/(dashboard)/admin/layout.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:dda9869476a5a8756333aac50e3e7b44fb085abc3bcd27e1bcebbee648110a7a",
+          "pinned": false,
+          "alias": null
+        },
+        "src/app/(dashboard)/admin/page.tsx": {
+          "path": "src/app/(dashboard)/admin/page.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:c245a188f9bcea8a38dffef6e8be1ab8c970fd4dfb97ee44eb54ae9cb822b5b9",
+          "pinned": false,
+          "alias": null
+        },
+        "src/app/(dashboard)/dashboard/layout.tsx": {
+          "path": "src/app/(dashboard)/dashboard/layout.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:33ea06c9ff400aef72dcfef719f6ffc2438ddaa4a51d419131bbe3e5f4e18116",
+          "pinned": false,
+          "alias": null
+        },
+        "src/app/(dashboard)/dashboard/page.tsx": {
+          "path": "src/app/(dashboard)/dashboard/page.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:585c76b2e42e881a1a36db07939e5a712985382e331bbac97cf3234b69063c7d",
+          "pinned": false,
+          "alias": null
+        },
+        "src/components/custom/dashboard/dashboard-shell.tsx": {
+          "path": "src/components/custom/dashboard/dashboard-shell.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:97419307012d80cccf60feae5e0ae098644e766ae989ed4679a758ea43398cb1",
+          "pinned": false,
+          "alias": null
+        },
+        "src/components/custom/dashboard/dashboard-nav.tsx": {
+          "path": "src/components/custom/dashboard/dashboard-nav.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:e232a0f91dc3832d44981ecccc150d0fb08d45e4567e04dd1e8d18b25b49f2e9",
+          "pinned": false,
+          "alias": null
+        },
+        "src/components/custom/dashboard/dashboard-card.tsx": {
+          "path": "src/components/custom/dashboard/dashboard-card.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:64e39ea753f0d293123a352102230ccd9462503196a429c2da01128948c75e0b",
+          "pinned": false,
+          "alias": null
+        }
+      }
+    },
+    {
+      "name": "faq-page",
+      "version": "0.1.2",
+      "target": "next",
+      "install_hash": "sha256:ea73637ad4b56ef8783caa90c69f8509ae47a12b1283e6c1e2d7323335666f49",
+      "installed_at": "2026-11-25T12:27:21.656Z",
+      "source": "Polsia-Inc/modules/modules/faq-page",
+      "ref_sha": "df6e3e0d7cbcdc75431c28f470f0c6350afdc29f",
+      "ownership_appends": [
+        {
+          "path": "src/modules/faq-page/**",
+          "tier": "framework_owned",
+          "additions": "installer-only"
+        },
+        {
+          "path": "src/app/(custom)/faq/page.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/components/custom/faq-accordion.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/lib/faq/content.ts",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/modules/faq-page/faq-jsonld.tsx",
+          "tier": "framework_owned"
+        }
+      ],
+      "files": {
+        "src/modules/faq-page/faq-jsonld.tsx": {
+          "path": "src/modules/faq-page/faq-jsonld.tsx",
+          "tier": "framework_owned",
+          "integrity": "sha256:f73c037b0c914f7f2b895136fe0687b2cf3d5c50076c69b9de38b020854bbf95",
+          "pinned": false,
+          "alias": null
+        },
+        "src/app/(custom)/faq/page.tsx": {
+          "path": "src/app/(custom)/faq/page.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:e584a5874a1e524e30f4901fc4c6db54134c70806e76e945a054715ce223bfb9",
+          "pinned": false,
+          "alias": null
+        },
+        "src/components/custom/faq-accordion.tsx": {
+          "path": "src/components/custom/faq-accordion.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:618c09314314f97f1b4985ebc6339e3cbdb6eacd467e05312fd2d2b6325c2114",
+          "pinned": false,
+          "alias": null
+        },
+        "src/lib/faq/content.ts": {
+          "path": "src/lib/faq/content.ts",
+          "tier": "user_owned",
+          "integrity": "sha256:578b18353ab70d5c023c8ae31444154a6cba862a7976f2c71dd4a18ccd363da0",
+          "pinned": false,
+          "alias": null
+        }
+      }
+    },
+    {
+      "name": "stripe-billing",
+      "version": "0.9.1",
+      "target": "next",
+      "install_hash": "sha256:dadb37bcebfc6bd8ef1a641b769e3bdfe1ae4139e9877fe821b0936261381171",
+      "installed_at": "2026-11-27T06:38:58.926Z",
+      "source": "Polsia-Inc/modules/modules/stripe-billing",
+      "ref_sha": "1c862b5e6ba48d7ce6129cedb871398b6c3ec27b",
+      "ownership_appends": [
+        {
+          "path": "src/lib/stripe-billing/schema.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/stripe-billing/client.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/app/api/stripe-billing/verify/route.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/components/custom/stripe-checkout-button.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/components/custom/stripe-pricing-card.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/app/api/stripe-billing/checkout/route.ts",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/lib/stripe-billing/fulfillment.ts",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/lib/stripe-billing/schema.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/stripe-billing/client.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/app/api/stripe-billing/verify/route.ts",
+          "tier": "framework_owned"
+        }
+      ],
+      "files": {
+        "src/lib/stripe-billing/schema.ts": {
+          "path": "src/lib/stripe-billing/schema.ts",
+          "tier": "framework_owned",
+          "integrity": "sha256:36ecb279eb8ae5d6d875dabba359d253b41bb4aabf4c19ac0b1162f87df1d575",
+          "pinned": false,
+          "alias": null
+        },
+        "src/lib/stripe-billing/client.ts": {
+          "path": "src/lib/stripe-billing/client.ts",
+          "tier": "framework_owned",
+          "integrity": "sha256:62855bdab0987fedceee4d0ae08e1ad9ee84f764ee0353602f4a1779482188f9",
+          "pinned": false,
+          "alias": null
+        },
+        "src/app/api/stripe-billing/verify/route.ts": {
+          "path": "src/app/api/stripe-billing/verify/route.ts",
+          "tier": "framework_owned",
+          "integrity": "sha256:a3c0068992f974863838be754c24e70c9c5220c9ad19aa82bff694a94290349a",
+          "pinned": false,
+          "alias": null
+        },
+        "src/components/custom/stripe-checkout-button.tsx": {
+          "path": "src/components/custom/stripe-checkout-button.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:91649e57e50600d28d658f3cc1be47a7caf86d61eadb3a4bc2e6116f1bd2172a",
+          "pinned": false,
+          "alias": null
+        },
+        "src/components/custom/stripe-pricing-card.tsx": {
+          "path": "src/components/custom/stripe-pricing-card.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:1eedcd22f8f3cbd11b0c44cfbe7a6a8b78b25c9119b256cb7fb83dc12c129697",
+          "pinned": false,
+          "alias": null
+        },
+        "src/app/api/stripe-billing/checkout/route.ts": {
+          "path": "src/app/api/stripe-billing/checkout/route.ts",
+          "tier": "user_owned",
+          "integrity": "sha256:a4f7e7d1402b36b7f20e7e64c3b19a400c2bda1ef6d0da7b9dba7e0771f51066",
+          "pinned": false,
+          "alias": null
+        },
+        "src/lib/stripe-billing/fulfillment.ts": {
+          "path": "src/lib/stripe-billing/fulfillment.ts",
+          "tier": "user_owned",
+          "integrity": "sha256:84dfdd9a4b5e17f5ebc43bf8da4690bfacf86cc5fa411ba7bfacf43d7c1a708f",
+          "pinned": false,
+          "alias": null
+        }
+      }
+    },
+    {
+      "name": "pdf",
+      "version": "0.3.1",
+      "target": "next",
+      "install_hash": "sha256:c7944a5c8ca9b8c5b6cdb37aa38c494d70754215f56b3982d10dce41aa3d4631",
+      "installed_at": "2026-11-27T06:39:04.321Z",
+      "source": "Polsia-Inc/modules/modules/pdf",
+      "ref_sha": "1c862b5e6ba48d7ce6129cedb871398b6c3ec27b",
+      "ownership_appends": [
+        {
+          "path": "src/lib/pdf/schema.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/pdf/client.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/app/api/pdf/document/route.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/pdf/authorize.ts",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/lib/pdf/font-config.ts",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/components/custom/pdf-download-button.tsx",
+          "tier": "user_owned"
+        },
+        {
+          "path": "src/lib/pdf/schema.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/lib/pdf/client.ts",
+          "tier": "framework_owned"
+        },
+        {
+          "path": "src/app/api/pdf/document/route.ts",
+          "tier": "framework_owned"
+        }
+      ],
+      "files": {
+        "src/lib/pdf/schema.ts": {
+          "path": "src/lib/pdf/schema.ts",
+          "tier": "framework_owned",
+          "integrity": "sha256:50475b6f6438b06c035cde64626cd8e455194f4a242fcd70efb36557cb66e217",
+          "pinned": false,
+          "alias": null
+        },
+        "src/lib/pdf/client.ts": {
+          "path": "src/lib/pdf/client.ts",
+          "tier": "framework_owned",
+          "integrity": "sha256:7136fa1af0ab4c8ff4c5f37a5c7aa26d5b9ee3baa0db1f920c075cb26b5ba3de",
+          "pinned": false,
+          "alias": null
+        },
+        "src/lib/pdf/authorize.ts": {
+          "path": "src/lib/pdf/authorize.ts",
+          "tier": "user_owned",
+          "integrity": "sha256:e4c47a43d0c73f073f8763ba0436484b5ab3a61542046924e3a638ffe5958a6c",
+          "pinned": false,
+          "alias": null
+        },
+        "src/lib/pdf/font-config.ts": {
+          "path": "src/lib/pdf/font-config.ts",
+          "tier": "user_owned",
+          "integrity": "sha256:1acbf92b2e0c40de5a5bdaef7c28ac731e2205d26678eb028b741c45d2c9ec95",
+          "pinned": false,
+          "alias": null
+        },
+        "src/app/api/pdf/document/route.ts": {
+          "path": "src/app/api/pdf/document/route.ts",
+          "tier": "framework_owned",
+          "integrity": "sha256:d1771c6fc276aaf92ec5bc0adf7f169db9db790397afb6870040ea5d225c2abd",
+          "pinned": false,
+          "alias": null
+        },
+        "src/components/custom/pdf-download-button.tsx": {
+          "path": "src/components/custom/pdf-download-button.tsx",
+          "tier": "user_owned",
+          "integrity": "sha256:b800b182741704d2d0db234c280b496f489b2144715d3123352e8b701adf9f2d",
+          "pinned": false,
+          "alias": null
+        }
+      }
+    }
+  ],
+  "install_hashes": {
+    "email": "sha256:0e688d0de595a41c5936ee97cfe85cae41be55575cf8404e54dcc31d887364c0",
+    "better-auth": "sha256:ec880ba9b98ad6fb8e9c583f5c6855878c17abad98c9ab392737b145e969c5d3",
+    "dashboard-shell": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "faq-page": "sha256:ea73637ad4b56ef8783caa90c69f8509ae47a12b1283e6c1e2d7323335666f49",
+    "stripe-billing": "sha256:dadb37bcebfc6bd8ef1a641b769e3bdfe1ae4139e9877fe821b0936261381171",
+    "pdf": "sha256:c7944a5c8ca9b8c5b6cdb37aa38c494d70754215f56b3982d10dce41aa3d4631"
+  },
+  "ejected_files": [],
+  "slot_assignments": {},
+  "day_1_floor": [
+    "no-secrets-in-client-bundle",
+    "server-only-import-on-secret-modules",
+    "agent-has-no-prod-db-credentials",
+    "db-ssl-required",
+    "parameterized-queries-only",
+    "security-headers-present",
+    "lockfile-committed-and-pinned",
+    "lifecycle-scripts-disabled",
+    "next-version-not-affected-by-cve-2025-29927"
+  ],
+  "_note_day_1_floor": "Templates are scaffolds with the shadcn/UI baseline shipped IN the template (components.json + cn() + a committed base primitive set + a next-themes ThemeProvider + a token-driven theme), plus the framework-native default DB client (Prisma for template-next). This floor is the scaffold-applicable validator set plus the data checks the baked-in DB client makes runnable on day 1. Other module-specific validators ship in module manifests and are added when those modules install. Validator names must exist in Polsia-Inc/modules/validators/README.md."
+}

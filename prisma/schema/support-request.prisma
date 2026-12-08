@@ -1,0 +1,28 @@
+// @polsia:user-owned
+model SupportRequest {
+  id              String   @id @default(cuid())
+  requesterName   String
+  requesterEmail  String
+  requesterPhone  String?
+  requesterType   String
+  businessName    String?
+  issueType       String
+  riskLevel       String
+  deviceOrService String
+  device          String?
+  operatingSystem String?
+  issueSummary    String
+  issueDetails    String
+  stepsTried      String?
+  internalNote    String?
+  followUpDueDate String?  // Owner-local calendar date in YYYY-MM-DD form.
+  status          String   @default("new")
+  completedAt     DateTime?
+  paymentLinkUrl  String?
+  stripeCheckoutSessionId String?
+  paymentLinkStatus String?
+  createdAt       DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([status, createdAt])
+}

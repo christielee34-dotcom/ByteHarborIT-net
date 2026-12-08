@@ -1,0 +1,13 @@
+// @polsia:user-owned
+model PublishedGuide {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  audience    String
+  body        String
+  sources     Json
+  isPublished Boolean  @default(true)
+  publishedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

@@ -1,0 +1,10 @@
+// @polsia:user-owned
+model GuideDraft {
+  id        String   @id @default(cuid())
+  title     String
+  body      String
+  status    String   @default("draft")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

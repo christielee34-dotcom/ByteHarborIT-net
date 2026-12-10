@@ -1,0 +1,6 @@
+// @polsia:user-owned
+model GuideFeedbackAggregate {
+  guideSlug       String @id
+  helpfulCount    Int    @default(0)
+  notHelpfulCount Int    @default(0)
+}

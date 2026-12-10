@@ -1,0 +1,172 @@
+/* @polsia:user-owned — the app's visual theme. Edit freely; write it, don't tune it.
+ *
+ * globals.css imports this file LAST and keeps its own fallback inside
+ * `@layer base`, so any unlayered `:root` / `.dark` rule written here wins the
+ * cascade without `!important`. An empty file leaves the neutral, achromatic
+ * fallback in place — which is the "unfinished" look, not a design.
+ *
+ * Every semantic role is independently settable in each mode (light and dark do
+ * NOT have to be the same hue, and accent does not have to be a tint of primary):
+ *   --background / --foreground, --card / --card-foreground,
+ *   --popover / --popover-foreground, --primary / --primary-foreground,
+ *   --secondary / --secondary-foreground, --muted / --muted-foreground,
+ *   --accent / --accent-foreground, --destructive, --border, --input, --ring,
+ *   the optional --brand-50..900 ramp, --elevation-1..3 and --shadow-brand-color.
+ *
+ * Typography: --font-body, --font-display (load the files first — see
+ * AGENTS.md "Fonts"), plus --text-display / --text-h1 … --text-caption and their
+ * --text-<step>--line-height / --font-weight / --letter-spacing companions.
+ * Shape and density: --radius (drives the ramp) or individual
+ * --radius-sm/md/lg/xl/2xl, --spacing-stack/block/gutter/section/section-lg,
+ * --container-page. A `@theme { … }` block here can also add or replace
+ * Tailwind utility tokens (new colors, sizes, shadows).
+ *
+ * Shape of a theme — the values are placeholders, not a suggested look. Derive
+ * them from the brief and the references you inspected; nothing in this starter
+ * is a customer choice. The fallback page color is not a suggestion either —
+ * pick the background from the references, not a default off-white:
+ *
+ *   :root {
+ *     --background: <page>; --foreground: <text on page>; --card: <surface>;
+ *     --primary: <action>; --primary-foreground: <text on action>;
+ *     --accent: <secondary emphasis>; --accent-foreground: <text on accent>;
+ *     --border: <hairline>; --ring: <focus>;
+ *     --font-display: "<display family>", <fallback stack>;
+ *     --font-body: "<body family>", <fallback stack>;
+ *   }
+ *   .dark { …the same roles; hues may differ from light mode… }
+ *
+ * Load a Google Fonts family you chose with `npm run font:add -- "<Family>" 400 700`
+ * (self-hosted, CSP-safe); if it fails, fix it — never swap in another family.
+ *
+ * Set the matching foreground for every surface you change and check contrast in
+ * both modes; nothing here validates colors for you.
+ */
+
+:root {
+  color-scheme: light;
+  --background: #f4f1e8;
+  --foreground: #203841;
+  --card: #fbfaf6;
+  --card-foreground: #203841;
+  --popover: #fbfaf6;
+  --popover-foreground: #203841;
+  --primary: #176c63;
+  --primary-foreground: #ffffff;
+  --secondary: #e1ebe5;
+  --secondary-foreground: #203841;
+  --muted: #e9e6dd;
+  --muted-foreground: #586a6b;
+  --accent: #dce9e2;
+  --accent-foreground: #203841;
+  --destructive: #a13f38;
+  --border: #d8d7cf;
+  --input: #d8d7cf;
+  --ring: #176c63;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Instrument Sans", Arial, sans-serif;
+  --radius: 0.75rem;
+  --brand-50: #eef5f1;
+  --brand-100: #dce9e2;
+  --brand-200: #bed8cc;
+  --brand-300: #8dbca9;
+  --brand-400: #579987;
+  --brand-500: #176c63;
+  --brand-600: #155d57;
+  --brand-700: #164d4a;
+  --brand-800: #193f40;
+  --brand-900: #203841;
+  --elevation-1: rgb(31 53 53 / 7%);
+  --elevation-2: rgb(31 53 53 / 10%);
+  --elevation-3: rgb(31 53 53 / 14%);
+  --shadow-brand-color: rgb(23 108 99 / 19%);
+
+  /* ByteHarbor page roles shared by its custom marketing and form styles. */
+  --bh-page: #f4f1e8;
+  --bh-surface: #fbfaf6;
+  --bh-overlay: rgb(255 255 255 / 96%);
+  --bh-surface-glass: rgb(255 255 255 / 66%);
+  --bh-header-line: rgb(32 56 65 / 11%);
+  --bh-focus-outline: rgb(23 108 99 / 22%);
+  --bh-text: #203841;
+  --bh-heading: #245c83;
+  --bh-muted: #526568;
+  --bh-link: #176c63;
+  --bh-button: #176c63;
+  --bh-button-hover: #115950;
+  --bh-on-button: #ffffff;
+  --bh-inverse-text: #fffdf5;
+  --bh-inverse-muted: #d2ddd6;
+  --bh-line: #d8d7cf;
+  --bh-line-soft: #cbd5cc;
+  --bh-soft: #e8eee7;
+  --bh-soft-selected: #eef5f1;
+  --bh-muted-surface: #deded5;
+  --bh-image-mat: #dce6de;
+  --bh-locked-line: #c5ceca;
+  --bh-danger: #a32620;
+  --bh-danger-soft: #f7e9e3;
+  --bh-focus: #176c63;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #111c1f;
+  --foreground: #e5efeb;
+  --card: #1b2a2d;
+  --card-foreground: #e5efeb;
+  --popover: #1b2a2d;
+  --popover-foreground: #e5efeb;
+  --primary: #5fbda6;
+  --primary-foreground: #10211d;
+  --secondary: #263633;
+  --secondary-foreground: #dce8e2;
+  --muted: #243336;
+  --muted-foreground: #adbfba;
+  --accent: #30443d;
+  --accent-foreground: #e5efeb;
+  --destructive: #b84740;
+  --border: #3b4b4d;
+  --input: #465b5d;
+  --ring: #77d6bc;
+  --brand-50: #182521;
+  --brand-100: #21332d;
+  --brand-200: #2b453a;
+  --brand-300: #37644f;
+  --brand-400: #45896b;
+  --brand-500: #5fbda6;
+  --brand-600: #77cdb0;
+  --brand-700: #91d8bd;
+  --brand-800: #b0e4ce;
+  --brand-900: #d2f0df;
+  --elevation-1: rgb(0 0 0 / 20%);
+  --elevation-2: rgb(0 0 0 / 28%);
+  --elevation-3: rgb(0 0 0 / 36%);
+  --shadow-brand-color: rgb(40 125 102 / 24%);
+
+  --bh-page: #111c1f;
+  --bh-surface: #1b2a2d;
+  --bh-overlay: rgb(27 42 45 / 96%);
+  --bh-surface-glass: rgb(27 42 45 / 88%);
+  --bh-header-line: #3b4b4d;
+  --bh-focus-outline: rgb(119 214 188 / 38%);
+  --bh-text: #e5efeb;
+  --bh-heading: #acd4ed;
+  --bh-muted: #b4c3bf;
+  --bh-link: #76d0b7;
+  --bh-button: #176c63;
+  --bh-button-hover: #115950;
+  --bh-on-button: #ffffff;
+  --bh-inverse-text: #fffdf5;
+  --bh-inverse-muted: #d2ddd6;
+  --bh-line: #3b4b4d;
+  --bh-line-soft: #405451;
+  --bh-soft: #233431;
+  --bh-soft-selected: #294139;
+  --bh-muted-surface: #2b393a;
+  --bh-image-mat: #263b3d;
+  --bh-locked-line: #405451;
+  --bh-danger: #ff9b91;
+  --bh-danger-soft: #3b2928;
+  --bh-focus: #77d6bc;
+}

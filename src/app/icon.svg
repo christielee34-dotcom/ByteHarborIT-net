@@ -1,0 +1,5 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ByteHarbor">
+  <rect width="64" height="64" rx="18" fill="#176C63"/>
+  <path d="M18 42V23M31 42V17M44 42V27" stroke="#F4F1E8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M13 49C22 44 34 44 51 49" stroke="#B8D4C1" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { apiFetch } from '@/lib/api-client';
+import { useSession } from '@/lib/auth-client';
 import { formatFollowUpDate, isFollowUpOverdue, localCalendarDate } from '@/lib/business/follow-up';
 import {
   type SupportRequest,
@@ -45,8 +46,11 @@ function statusLabel(status: SupportRequest['status']) {
 }
 
 export function RequestQueue() {
+  const { data: session } = useSession();
   const [requests, setRequests] = useState<SupportRequestAdminQueueItemData[] | null>(null);
-  const [loadError, setLoadError] = useState(false);
+  const [loadError, setLoadError] = useState<{ status: number | null; detail: string } | null>(
+    null,
+  );
   const [statusFilter, setStatusFilter] = useState<RequestStatusFilter>('all');
 
   const visibleRequests =
@@ -59,13 +63,22 @@ export function RequestQueue() {
       .then((data) => {
         if (active) setRequests(data.requests);
       })
-      .catch(() => {
-        if (active) setLoadError(true);
+      .catch((error: unknown) => {
+        if (!active) return;
+        const message = error instanceof Error ? error.message : String(error);
+        const statusMatch = /\((\d{3})\)/.exec(message);
+        setLoadError({
+          status: statusMatch ? Number(statusMatch[1]) : null,
+          detail: message,
+        });
       });
     return () => {
       active = false;
     };
   }, []);
+
+  const signedInEmail = session?.user?.email ?? 'no signed-in account in this browser';
+  const statusLabelText = loadError?.status ? `HTTP ${loadError.status}` : 'no HTTP status';
 
   return (
     <div className="bh-queue-page">
@@ -112,7 +125,16 @@ export function RequestQueue() {
       {loadError ? (
         <div className="bh-queue-state" role="alert">
           <h2>Requests could not be loaded.</h2>
-          <p>Please refresh the page and try again.</p>
+          <p>
+            The request queue answered <strong>{statusLabelText}</strong>.
+          </p>
+          <p>
+            Signed in as <strong>{signedInEmail}</strong>.
+            {loadError.status === 401 || loadError.status === 403
+              ? ' That status means this session is not the owner account, so the queue stays closed.'
+              : ''}
+          </p>
+          <p>Reload the page to try again.</p>
         </div>
       ) : requests === null ? (
         <div className="bh-queue-state" aria-live="polite">

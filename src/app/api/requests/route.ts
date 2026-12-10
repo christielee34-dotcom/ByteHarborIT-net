@@ -53,6 +53,7 @@ export async function POST(request: Request) {
     const result = await createSupportRequest(body, {
       ownerEmail: env.POLSIA_OWNER_EMAIL,
       additionalOwnerEmail: 'contact@byteharborit.net',
+      adminBaseUrl: env.NEXT_PUBLIC_APP_URL,
       sendEmail,
       save: async (data) => {
         const row = await prisma.supportRequest.create({ data });

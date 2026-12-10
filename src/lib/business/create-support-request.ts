@@ -17,8 +17,19 @@ type CreateSupportRequestDependencies = {
   save: (data: ReturnType<typeof SupportRequestCreate.parse>) => Promise<SupportRequest>;
   ownerEmail?: string;
   additionalOwnerEmail?: string;
+  /** Public origin used to build the admin link in the owner email. */
+  adminBaseUrl?: string;
   sendEmail: (input: RequestEmail) => Promise<{ id: string }>;
 };
+
+function adminRequestUrl(baseUrl: string | undefined, requestId: string): string | undefined {
+  const base = (baseUrl ?? process.env.NEXT_PUBLIC_APP_URL ?? 'https://byteharborit.net').replace(
+    /\/+$/,
+    '',
+  );
+  if (!base) return undefined;
+  return `${base}/admin/requests/${encodeURIComponent(requestId)}`;
+}
 
 export type CreateSupportRequestResult =
   | { kind: 'invalid'; errors: Record<string, string> }
@@ -61,32 +72,35 @@ export async function createSupportRequest(
   }
 
   const saved = await dependencies.save(parsed.data);
-  const requesterReceipt = await send(
-    { to: saved.requesterEmail, ...supportRequestReceiptEmail() },
-    dependencies.sendEmail,
-    'requester receipt',
-  );
-  const ownerNotification = dependencies.ownerEmail
-    ? await send(
-        {
-          to: dependencies.ownerEmail,
-          ...supportRequestOwnerEmail(saved),
-        },
-        dependencies.sendEmail,
-        'owner notification',
-      )
-    : 'not_configured';
 
-  if (dependencies.additionalOwnerEmail) {
-    await send(
-      {
-        to: dependencies.additionalOwnerEmail,
-        ...supportRequestOwnerEmail(saved),
-      },
+  const adminUrl = adminRequestUrl(dependencies.adminBaseUrl, saved.id);
+  const ownerEmailContent = supportRequestOwnerEmail({ ...saved, adminUrl });
+
+  // Send every notification at once: one slow destination (a proxy holding the
+  // owner copy open) must not delay the response past the point where a saved
+  // request looks failed to the person who submitted it. `send` never rejects,
+  // so Promise.all always resolves and the saved request is returned.
+  const [requesterReceipt, ownerNotification] = await Promise.all([
+    send(
+      { to: saved.requesterEmail, ...supportRequestReceiptEmail() },
       dependencies.sendEmail,
-      'additional owner notification',
-    );
-  }
+      'requester receipt',
+    ),
+    dependencies.ownerEmail
+      ? send(
+          { to: dependencies.ownerEmail, ...ownerEmailContent },
+          dependencies.sendEmail,
+          'owner notification',
+        )
+      : Promise.resolve('not_configured' as const),
+    dependencies.additionalOwnerEmail
+      ? send(
+          { to: dependencies.additionalOwnerEmail, ...ownerEmailContent },
+          dependencies.sendEmail,
+          'additional owner notification',
+        )
+      : Promise.resolve(null),
+  ]);
 
   return {
     kind: 'created',

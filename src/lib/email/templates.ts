@@ -108,10 +108,13 @@ export function supportRequestOwnerEmail(input: {
   id: string;
   requesterName: string;
   requesterEmail: string;
+  requesterPhone?: string | null;
   issueType: string;
   riskLevel: string;
   issueSummary: string;
   issueDetails: string;
+  /** Absolute link straight to the private admin page for this request. */
+  adminUrl?: string;
 }): EmailContent {
   return notificationEmail({
     subject: 'New IT support request',
@@ -119,10 +122,13 @@ export function supportRequestOwnerEmail(input: {
     lines: [
       `Request ID: ${input.id}`,
       `From: ${input.requesterName} <${input.requesterEmail}>`,
+      `Phone: ${input.requesterPhone?.trim() ? input.requesterPhone.trim() : 'not provided'}`,
       `Issue area: ${input.issueType}`,
       `Risk level: ${input.riskLevel}`,
       `Summary: ${input.issueSummary}`,
       `Details: ${input.issueDetails}`,
+      ...(input.adminUrl ? [`Open the request: ${input.adminUrl}`] : []),
     ],
+    cta: input.adminUrl ? { label: 'Open this request', url: input.adminUrl } : undefined,
   });
 }

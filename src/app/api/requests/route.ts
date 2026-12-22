@@ -28,7 +28,11 @@ export async function GET() {
 
   try {
     const rows = await prisma.supportRequest.findMany({ orderBy: { createdAt: 'desc' } });
-    const requests = rows.map((row) => ({ ...row, createdAt: row.createdAt.toISOString() }));
+    const requests = rows.map((row) => ({
+      ...row,
+      createdAt: row.createdAt.toISOString(),
+      ownerNotifiedAt: row.ownerNotifiedAt?.toISOString() ?? null,
+    }));
     return NextResponse.json(SupportRequestAdminQueue.parse({ requests }));
   } catch (error) {
     const detail = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
@@ -55,6 +59,12 @@ export async function POST(request: Request) {
       additionalOwnerEmail: 'contact@byteharborit.net',
       adminBaseUrl: env.NEXT_PUBLIC_APP_URL,
       sendEmail,
+      markOwnerNotified: async (requestId) => {
+        await prisma.supportRequest.update({
+          where: { id: requestId },
+          data: { ownerNotifiedAt: new Date() },
+        });
+      },
       save: async (data) => {
         const row = await prisma.supportRequest.create({ data });
         return SupportRequestItem.parse({ ...row, createdAt: row.createdAt.toISOString() });

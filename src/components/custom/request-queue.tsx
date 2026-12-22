@@ -177,6 +177,12 @@ export function RequestQueue() {
                   {statusLabel(request.status)}
                 </Badge>
               </div>
+              {request.status === 'new' && !request.ownerNotifiedAt ? (
+                <p className="bh-owner-not-notified" role="status">
+                  <Badge variant="destructive">Owner not notified</Badge>
+                  <span>The owner notification email did not send — follow up manually.</span>
+                </p>
+              ) : null}
               <div className="bh-queue-tags">
                 <span>{issueLabels[request.issueType]}</span>
                 <span>{riskLabels[request.riskLevel]}</span>

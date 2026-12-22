@@ -19,6 +19,7 @@ function asDetail(row: Awaited<ReturnType<typeof prisma.supportRequest.findUniqu
     ...row,
     createdAt: row.createdAt.toISOString(),
     completedAt: row.completedAt?.toISOString() ?? null,
+    ownerNotifiedAt: row.ownerNotifiedAt?.toISOString() ?? null,
   });
 }
 

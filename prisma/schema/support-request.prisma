@@ -21,6 +21,7 @@ model SupportRequest {
   paymentLinkUrl  String?
   stripeCheckoutSessionId String?
   paymentLinkStatus String?
+  ownerNotifiedAt DateTime?
   createdAt       DateTime @default(now())
 
   @@index([createdAt])

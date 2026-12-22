@@ -2569,6 +2569,21 @@ body {
   background: var(--bh-soft-selected);
   color: var(--bh-link);
 }
+.bh-owner-not-notified {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border-left: 3px solid var(--bh-danger);
+  border-radius: 6px;
+  background: var(--bh-danger-soft);
+  color: var(--bh-danger);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.45;
+}
 .bh-queue-tags {
   display: flex;
   flex-wrap: wrap;

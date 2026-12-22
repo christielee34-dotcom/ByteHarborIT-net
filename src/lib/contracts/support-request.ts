@@ -84,6 +84,7 @@ export const FollowUpDueDate = z
 
 export const SupportRequestAdminQueueItem = SupportRequestItem.extend({
   followUpDueDate: FollowUpDueDate.nullable(),
+  ownerNotifiedAt: z.string().datetime().nullable(),
 });
 
 export const SupportRequestAdminQueue = z.object({
@@ -94,6 +95,7 @@ export const SupportRequestDetail = SupportRequestItem.extend({
   internalNote: z.string().nullable(),
   followUpDueDate: FollowUpDueDate.nullable(),
   completedAt: z.string().datetime().nullable(),
+  ownerNotifiedAt: z.string().datetime().nullable(),
   paymentLinkUrl: z.string().url().nullable(),
   paymentLinkStatus: z.enum(['creating', 'ready', 'unknown']).nullable(),
 });

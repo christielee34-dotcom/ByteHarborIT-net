@@ -20,6 +20,8 @@ type CreateSupportRequestDependencies = {
   /** Public origin used to build the admin link in the owner email. */
   adminBaseUrl?: string;
   sendEmail: (input: RequestEmail) => Promise<{ id: string }>;
+  /** Records that the owner notification email was sent for this request. */
+  markOwnerNotified?: (requestId: string) => Promise<void>;
 };
 
 function adminRequestUrl(baseUrl: string | undefined, requestId: string): string | undefined {
@@ -101,6 +103,15 @@ export async function createSupportRequest(
         )
       : Promise.resolve(null),
   ]);
+
+  if (ownerNotification === 'sent' && dependencies.markOwnerNotified) {
+    try {
+      await dependencies.markOwnerNotified(saved.id);
+    } catch (error) {
+      const detail = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+      process.stderr.write(`POST /api/requests owner notification timestamp failed ${detail}\n`);
+    }
+  }
 
   return {
     kind: 'created',

@@ -297,6 +297,12 @@ export function RequestDetail({ requestId }: RequestDetailProps) {
                 ? 'Contacted'
                 : 'Completed'}
           </Badge>
+          {request.status === 'new' && !request.ownerNotifiedAt ? (
+            <p className="bh-owner-not-notified" role="status">
+              <Badge variant="destructive">Owner not notified</Badge>
+              <span>The owner notification email did not send — follow up manually.</span>
+            </p>
+          ) : null}
           {canManageRequest && request.status !== 'completed' ? (
             <div
               className="bh-request-status-controls"

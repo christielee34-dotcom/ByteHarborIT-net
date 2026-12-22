@@ -48,6 +48,7 @@ function requestWithStatus(status: 'new' | 'contacted'): SupportRequestDetailDat
     status,
     createdAt: '2026-11-25T12:00:00.000Z',
     completedAt: null,
+    ownerNotifiedAt: null,
     paymentLinkUrl: null,
     paymentLinkStatus: null,
   };

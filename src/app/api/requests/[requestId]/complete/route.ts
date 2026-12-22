@@ -35,6 +35,7 @@ function asDetail(row: NonNullable<Awaited<ReturnType<typeof findRequest>>>) {
     ...row,
     createdAt: row.createdAt.toISOString(),
     completedAt: row.completedAt?.toISOString() ?? null,
+    ownerNotifiedAt: row.ownerNotifiedAt?.toISOString() ?? null,
   });
 }
 
